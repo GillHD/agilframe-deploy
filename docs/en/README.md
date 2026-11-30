@@ -1,6 +1,6 @@
 # AgilFrame Deploy
 
-[Русский](README.md) · **English**
+[Русский](../../README.md) · **English**
 
 Docker Compose configuration for self-hosting AgilFrame Core. Compose builds the image from the Core commit pinned in `AGILFRAME_REF` and stores data in the named `core-data` volume.
 
@@ -36,4 +36,4 @@ docker compose --env-file .env.example config --quiet
 
 [Deployment guide](https://github.com/GillHD/agilframe-core/blob/main/agil/core/docs/deployment.md) · [Backups and operations](https://github.com/GillHD/agilframe-core/blob/main/agil/core/docs/operations.md) · [Media nodes](https://github.com/GillHD/agilframe-nodes)
 
-[License](LICENSE) · [Notices](NOTICE) · [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.en.md)
+[License](../../LICENSE) · [Notices](../../NOTICE) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

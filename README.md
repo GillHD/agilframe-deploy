@@ -1,6 +1,6 @@
 # AgilFrame Deploy
 
-**Русский** · [English](README.en.md)
+**Русский** · [English](docs/en/README.md)
 
 Конфигурация Docker Compose для самостоятельного развёртывания AgilFrame Core. Compose собирает образ из репозитория Core по коммиту, указанному в `AGILFRAME_REF`, и хранит данные в именованном томе `core-data`.
 
