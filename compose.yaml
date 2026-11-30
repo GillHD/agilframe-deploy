@@ -4,7 +4,7 @@ services:
   core:
     image: agilframe/core:local
     build:
-      context: "https://github.com/GillHD/agilframe-core.git#${AGILFRAME_REF:-cf6cb652576ebfa9e768310d0b00cacc9a0312e3}"
+      context: "https://github.com/GillHD/agilframe-core.git#${AGILFRAME_REF:-13e3d819fea16394af2e541261ba3b01418b7fb1}"
     restart: unless-stopped
     ports:
       - "127.0.0.1:${AGIL_HOST_PORT:-8787}:8787"
