@@ -1,0 +1,46 @@
+services:
+  identity-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD}
+    volumes:
+      - identity-data:/var/lib/postgresql/data
+    networks: [identity-private]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -h 127.0.0.1 -U keycloak -d keycloak]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  identity:
+    image: ${IDENTITY_IMAGE:?Set a pinned Keycloak image}
+    command: [start, --server-async-bootstrap=false]
+    restart: unless-stopped
+    depends_on:
+      identity-db:
+        condition: service_healthy
+    environment:
+      KC_HOSTNAME: ${IDENTITY_ORIGIN:?Set the HTTPS origin}
+      KC_HTTP_ENABLED: 'true'
+      KC_PROXY_HEADERS: xforwarded
+      KC_PROXY_TRUSTED_ADDRESSES: ${IDENTITY_TRUSTED_PROXY:?Set the reverse proxy source address or CIDR}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://identity-db/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${IDENTITY_BOOTSTRAP_USER:-}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${IDENTITY_BOOTSTRAP_PASSWORD:-}
+    ports:
+      - '127.0.0.1:${IDENTITY_HTTP_PORT:-8180}:8080'
+    networks: [identity-edge, identity-private]
+
+networks:
+  identity-edge:
+  identity-private:
+    internal: true
+
+volumes:
+  identity-data:

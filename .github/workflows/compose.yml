@@ -13,3 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - run: docker compose --env-file .env.example config --quiet
+      - run: docker compose --env-file local-identity/identity.env.example -f local-identity/compose.yml config --quiet
+        env:
+          IDENTITY_DB_PASSWORD: compose-validation-only
+          IDENTITY_TRUSTED_PROXY: 127.0.0.1/32
+      - run: node --test local-identity/accounts.test.mjs

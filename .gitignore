@@ -8,6 +8,9 @@ agil/core/models/
 *.local
 .env
 .env.*
+/local-identity/*.env
+/local-identity/*.env.*
+!/local-identity/identity.env.example
 !agil/core/deploy/livekit/.env.example
 !agil/core/deploy/egress/.env.example
 !agil/core/deploy/egress/.env.lab.example

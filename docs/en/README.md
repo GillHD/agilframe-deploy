@@ -24,6 +24,10 @@ curl --fail http://localhost:8787/v1/health
 
 By default, Core is available on `127.0.0.1:8787`. For external access, put a TLS-terminating reverse proxy in front of it. Enable `AGIL_TRUST_PROXY` after restricting direct access to Core.
 
+## Local accounts
+
+To sign in with named accounts, deploy Keycloak and PostgreSQL using the [local accounts guide (Russian)](../../local-identity/README.md). The kit includes commands to provision the realm, invite administrators, and disable accounts.
+
 ## Update and validate the configuration
 
 Back up the `core-data` volume before updating. Set `AGILFRAME_REF` to a verified Core commit, then repeat the configuration check and rebuild the image.
